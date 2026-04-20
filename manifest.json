@@ -1,0 +1,16 @@
+{
+  "roles": {
+    "shared": {
+      "path": "cursor-configs/shared",
+      "description": "Shared rules for all developers"
+    },
+    "backend": {
+      "path": "cursor-configs/backend",
+      "description": "Backend development rules (.NET, Node.js, etc)"
+    },
+    "frontend": {
+      "path": "cursor-configs/frontend",
+      "description": "Frontend development rules (React, TypeScript, etc)"
+    }
+  }
+}

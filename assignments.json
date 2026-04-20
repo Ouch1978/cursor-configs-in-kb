@@ -1,0 +1,6 @@
+{
+  "ouch.liu": ["shared", "backend", "frontend"],
+  "alice.lin": ["shared", "frontend"],
+  "bob.wang": ["shared", "backend"],
+  "charlie.ko": ["shared", "backend", "frontend"]
+}

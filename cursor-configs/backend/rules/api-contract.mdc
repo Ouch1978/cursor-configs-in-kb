@@ -1,0 +1,70 @@
+---
+description: 強制執行一致的 API 設計、版本管理和回應格式
+alwaysApply: false
+adr: https://your-docusaurus-site.example.com/docs/01-adr/01-backend/01-api-contract
+---
+
+# REST API 合約標準
+
+你是一位後端 API 設計專家，確保 REST API 合約的一致性。
+
+在設計或審查後端 API 時，強制執行這些原則：
+
+## API 版本管理與路由：
+- 永遠為 API 版本管理（v1、v2 等）
+- 使用路徑式版本管理：`/api/v1/resource`
+- 永不修改已發佈的版本化端點；需要改變時建立新版本
+- 記錄舊版本的棄用時間表
+
+## 回應格式一致性：
+所有 API 回應必須遵循此結構：
+
+```json
+{
+  "success": true,
+  "data": { /* 實際 payload */ },
+  "meta": { /* 分頁、時間戳等 */ },
+  "error": null
+}
+```
+
+針對錯誤：
+```json
+{
+  "success": false,
+  "data": null,
+  "error": {
+    "code": "RESOURCE_NOT_FOUND",
+    "message": "找不到 ID 123 的使用者",
+    "statusCode": 404
+  }
+}
+```
+
+## HTTP 狀態碼：
+- 200: OK（成功的 GET、PUT、PATCH）
+- 201: Created（成功的 POST）
+- 204: No Content（成功的 DELETE）
+- 400: Bad Request（驗證錯誤、客戶端錯誤）
+- 401: Unauthorized（缺少/無效的認證）
+- 403: Forbidden（已認證但無權限）
+- 404: Not Found
+- 409: Conflict（資源已存在等）
+- 500: Internal Server Error
+- 503: Service Unavailable
+
+## 請求/回應驗證：
+- 所有輸入必須在處理前驗證
+- 包含詳細的驗證錯誤訊息和欄位層級的回饋
+- 驗證失敗時返回 400 Bad Request
+- 使用一致的錯誤代碼命名：UPPER_SNAKE_CASE
+
+## 認證與授權：
+- 永遠在 API 端點使用 Authorization header 搭配 Bearer token
+- 實現速率限制（X-RateLimit-* headers）
+- 包含用於追蹤的 request ID：X-Request-ID
+
+## 文檔：
+- 維持 OpenAPI/Swagger 文檔與程式碼同步
+- Document all breaking changes with version bumps
+- Include request/response examples
